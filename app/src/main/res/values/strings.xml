@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Fly Eagle Net</string>
+    <string name="tagline">ISP Billing &amp; Client Receipt Manager</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_billing">Billing</string>
+    <string name="nav_clients">Clients</string>
+    <string name="nav_receipts">Receipts</string>
+    <string name="nav_settings">Settings</string>
+    <string name="add_client">Add Client</string>
+    <string name="edit_client">Edit Client</string>
+    <string name="generate_bills">Generate Bills</string>
+    <string name="reset_cycle">Reset Bills</string>
+    <string name="next_month">Next Month</string>
+    <string name="collect_payment">Collect</string>
+    <string name="view_receipt">Receipt</string>
+    <string name="share_receipt">Share Receipt</string>
+    <string name="copy_receipt">Copy Text</string>
+    <string name="empty_clients_title">No Internet Clients Yet</string>
+    <string name="empty_clients_subtitle">Add your broadband subscribers with their package speed and monthly fee to start billing.</string>
+    <string name="empty_bills_title">No Bills for This Month</string>
+    <string name="empty_bills_subtitle">Tap Generate Bills to create monthly invoices for all active clients.</string>
+    <string name="empty_receipts_title">No Payment Receipts Yet</string>
+    <string name="empty_receipts_subtitle">Collected payments automatically generate shareable digital receipts here.</string>
+    <string name="default_business_name">Fly Eagle Net</string>
+    <string name="default_footer_note">Thank you for your timely payment. Keep this receipt for your records.</string>
+    <string name="nav_admin">Admin</string>
+    <string name="admin_create_account">Create Account</string>
+    <string name="access_restricted_title">Admin Approval Required</string>
+    <string name="access_restricted_subtitle">You cannot access Fly Eagle Net on your own. Ask the administrator to approve your Google email and issue your Activation Passcode.</string>
+    <string name="passcode_required_title">Enter Admin Passcode</string>
+    <string name="send_reminder">Remind</string>
+    <string name="export_json">Export JSON</string>
+    <string name="import_json">Import JSON</string>
+</resources>

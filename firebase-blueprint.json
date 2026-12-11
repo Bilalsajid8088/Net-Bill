@@ -1,0 +1,388 @@
+{
+  "entities": {
+    "AuthorizedAccount": {
+      "title": "AuthorizedAccount",
+      "description": "Admin-managed allowlist entry controlling which Google emails and optional passcodes may access Fly Eagle Net.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Lowercase Google email address authorized by the admin."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Operator or subscriber account label assigned by the admin."
+        },
+        "accessCode": {
+          "type": "string",
+          "description": "Optional admin-assigned passcode required after Google Sign-In."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this account is currently allowed to access the app."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Admin notes for this account."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "Firebase UID of the admin who created this entry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated."
+        }
+      },
+      "required": [
+        "email",
+        "displayName",
+        "accessCode",
+        "active",
+        "notes",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProviderProfile": {
+      "title": "ProviderProfile",
+      "description": "ISP business settings and active billing cycle configuration for the authenticated provider.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the ISP owner."
+        },
+        "businessName": {
+          "type": "string",
+          "description": "ISP company or network display name printed on receipts."
+        },
+        "supportPhone": {
+          "type": "string",
+          "description": "Provider helpline phone number."
+        },
+        "currencySymbol": {
+          "type": "string",
+          "description": "Display currency prefix (e.g. Rs., PKR, $)."
+        },
+        "activeBillingMonth": {
+          "type": "string",
+          "description": "Active billing cycle in YYYY-MM format."
+        },
+        "receiptFooterNote": {
+          "type": "string",
+          "description": "Custom footer note shown at the bottom of digital receipts."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "businessName",
+        "supportPhone",
+        "currencySymbol",
+        "activeBillingMonth",
+        "receiptFooterNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IspClient": {
+      "title": "IspClient",
+      "description": "Internet subscriber record including package, monthly fee, and connection metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Client full name."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Client phone number for billing reminders and receipts."
+        },
+        "address": {
+          "type": "string",
+          "description": "Installation street or sector address."
+        },
+        "connectionId": {
+          "type": "string",
+          "description": "PPPoE username, ONU serial, or subscriber ID."
+        },
+        "packageName": {
+          "type": "string",
+          "description": "Subscribed internet speed/plan name."
+        },
+        "monthlyFee": {
+          "type": "integer",
+          "description": "Monthly internet billing fee in whole currency units."
+        },
+        "dueDay": {
+          "type": "integer",
+          "description": "Day of month when payment is due (1-31)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "SUSPENDED", "DISCONNECTED"],
+          "description": "Current internet connection status."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional router/line notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "phone",
+        "address",
+        "connectionId",
+        "packageName",
+        "monthlyFee",
+        "dueDay",
+        "status",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyBill": {
+      "title": "MonthlyBill",
+      "description": "Monthly billing invoice for a specific client and YYYY-MM cycle.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "clientId": {
+          "type": "string",
+          "description": "Document ID of the associated IspClient."
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Denormalized client name."
+        },
+        "clientPhone": {
+          "type": "string",
+          "description": "Denormalized client phone."
+        },
+        "connectionId": {
+          "type": "string",
+          "description": "Denormalized connection ID."
+        },
+        "packageName": {
+          "type": "string",
+          "description": "Billed internet plan name."
+        },
+        "billingMonth": {
+          "type": "string",
+          "description": "Billing cycle in YYYY-MM format."
+        },
+        "amountDue": {
+          "type": "integer",
+          "description": "Total amount billed for the cycle."
+        },
+        "amountPaid": {
+          "type": "integer",
+          "description": "Total amount collected for this bill."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["UNPAID", "PARTIAL", "PAID"],
+          "description": "Bill payment state."
+        },
+        "receiptNumber": {
+          "type": "string",
+          "description": "Latest issued receipt number when paid or partially paid."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment channel used (Cash, EasyPaisa, JazzCash, Bank)."
+        },
+        "paidDateLabel": {
+          "type": "string",
+          "description": "Human-readable payment date printed on receipt."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Billing or collection remarks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "clientId",
+        "clientName",
+        "clientPhone",
+        "connectionId",
+        "packageName",
+        "billingMonth",
+        "amountDue",
+        "amountPaid",
+        "status",
+        "receiptNumber",
+        "paymentMethod",
+        "paidDateLabel",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentReceipt": {
+      "title": "PaymentReceipt",
+      "description": "Immutable payment receipt generated whenever a collection is recorded.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "billId": {
+          "type": "string",
+          "description": "Document ID of the MonthlyBill being paid."
+        },
+        "clientId": {
+          "type": "string",
+          "description": "Document ID of the IspClient."
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Client name printed on receipt."
+        },
+        "clientPhone": {
+          "type": "string",
+          "description": "Client phone printed on receipt."
+        },
+        "connectionId": {
+          "type": "string",
+          "description": "Client connection ID printed on receipt."
+        },
+        "packageName": {
+          "type": "string",
+          "description": "Internet package printed on receipt."
+        },
+        "billingMonth": {
+          "type": "string",
+          "description": "Billing cycle in YYYY-MM format."
+        },
+        "receiptNumber": {
+          "type": "string",
+          "description": "Unique receipt code."
+        },
+        "amountPaid": {
+          "type": "integer",
+          "description": "Amount collected in this receipt transaction."
+        },
+        "billTotal": {
+          "type": "integer",
+          "description": "Total monthly bill amount."
+        },
+        "remainingBalance": {
+          "type": "integer",
+          "description": "Remaining unpaid balance after this payment."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment channel used."
+        },
+        "paidDateLabel": {
+          "type": "string",
+          "description": "Formatted date of payment."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Receipt remarks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when created."
+        }
+      },
+      "required": [
+        "userId",
+        "billId",
+        "clientId",
+        "clientName",
+        "clientPhone",
+        "connectionId",
+        "packageName",
+        "billingMonth",
+        "receiptNumber",
+        "amountPaid",
+        "billTotal",
+        "remainingBalance",
+        "paymentMethod",
+        "paidDateLabel",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/authorized_accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/AuthorizedAccount" },
+      "description": "Admin-managed allowlist of authorized Google account emails and passcodes."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/ProviderProfile" },
+      "description": "ISP business settings and active billing cycle per user."
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/IspClient" },
+      "description": "Internet service subscribers owned by the provider."
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/MonthlyBill" },
+      "description": "Monthly bills per client and billing month."
+    },
+    "/users/{userId}/receipts/{receiptId}": {
+      "schema": { "$ref": "#/entities/PaymentReceipt" },
+      "description": "Issued payment receipts ledger."
+    }
+  }
+}
